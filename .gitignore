@@ -1,0 +1,13 @@
+# Password verifiers are generated locally on first run - never commit them
+accounts.json
+evidence_accounts.json
+
+# Generated working/evidence data (the supplied sample in data/ is committed)
+my_transactions.csv
+evidence_transactions.csv
+*.tmp
+
+# Notebook / Python clutter
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
