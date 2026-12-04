@@ -14,6 +14,7 @@ A menu-driven Python program that records income and expenses, stores them in CS
 | Errors (B3) | Invalid amounts, menu choices, IDs and dates are re-prompted; missing files and malformed CSV rows are reported, not crashed on |
 | Dictionaries (C1) | `{transaction_id: Transaction}` index for ID lookup; `{category: total}` for category totals |
 | Passwords (C2) | Random 16-byte salt + `hashlib.pbkdf2_hmac` (SHA-256, 200,000 iterations), checked with `hmac.compare_digest` |
+| Enhancement 1: Edit | Admin can edit a record's date, category, description or amount (menu option 6). Values are validated; the ID cannot change; Viewer is denied inside `edit_transaction()` |
 
 ## Repository layout
 
@@ -48,6 +49,6 @@ All changes are saved to `my_transactions.csv` straight after each successful ad
 
 ## Development history
 
-Developed in stages (see commit history): starter files → Stage A core operations → CSV persistence → login and password hashing → `feature/category-totals` branch (dictionary improvements) merged into `main` → evidence and documentation.
+Developed in stages (see commit history): starter files → Stage A core operations → CSV persistence → login and password hashing → `feature/category-totals` branch (dictionary improvements) merged into `main` → evidence and documentation → `feature/edit-transaction` (pull request #1).
 
 AI assistance (Claude) was used during development and is declared in the report.
