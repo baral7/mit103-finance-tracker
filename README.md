@@ -15,6 +15,7 @@ A menu-driven Python program that records income and expenses, stores them in CS
 | Dictionaries (C1) | `{transaction_id: Transaction}` index for ID lookup; `{category: total}` for category totals |
 | Passwords (C2) | Random 16-byte salt + `hashlib.pbkdf2_hmac` (SHA-256, 200,000 iterations), checked with `hmac.compare_digest` |
 | Enhancement 1: Edit | Admin can edit a record's date, category, description or amount (menu option 6). Values are validated; the ID cannot change; Viewer is denied inside `edit_transaction()` |
+| Enhancement 2: Audit log | Logins, adds, edits, deletes and **denied** attempts are appended to `audit_log.csv` (timestamp, user, action, ID, result). No passwords are logged; only Admin can view it (menu option 7) |
 
 ## Repository layout
 
@@ -43,12 +44,12 @@ All changes are saved to `my_transactions.csv` straight after each successful ad
 
 ## Security notes
 
-* No plaintext passwords are stored or committed. `accounts.json`, the working CSV and evidence files are in `.gitignore`.
+* No plaintext passwords are stored or committed. `accounts.json`, the working CSV, `audit_log.csv` and evidence files are in `.gitignore`.
 * All transaction data is synthetic. Do not use real financial records or real passwords with this demo.
-* This is a classroom demo: the CSV itself is not encrypted, and anyone with access to the files can read the transactions.
+* This is a classroom demo: the CSV files are not encrypted, and anyone with access to the files can read or change the transactions and the audit log.
 
 ## Development history
 
-Developed in stages (see commit history): starter files → Stage A core operations → CSV persistence → login and password hashing → `feature/category-totals` branch (dictionary improvements) merged into `main` → evidence and documentation → `feature/edit-transaction` (pull request #1).
+Developed in stages (see commit history): starter files → Stage A core operations → CSV persistence → login and password hashing → `feature/category-totals` branch (dictionary improvements) merged into `main` → evidence and documentation → `feature/edit-transaction` (pull request #1) → `feature/audit-log` (pull request #2).
 
 AI assistance (Claude) was used during development and is declared in the report.
