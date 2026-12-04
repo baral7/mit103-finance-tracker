@@ -5,6 +5,10 @@ evidence_accounts.json
 # Generated working/evidence data (the supplied sample in data/ is committed)
 my_transactions.csv
 evidence_transactions.csv
+
+# Audit logs hold usernames and activity - kept out of Git
+audit_log.csv
+evidence_audit_log.csv
 *.tmp
 
 # Notebook / Python clutter
